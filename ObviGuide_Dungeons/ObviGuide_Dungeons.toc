@@ -22,6 +22,7 @@ Gnomeregan.lua
 ScarletMonastery.lua
 RazorfenDowns.lua
 DrownedCity.lua
+Kroldok.lua
 Uldaman.lua
 ZulFarrak.lua
 Maraudon.lua
