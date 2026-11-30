@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- The Stockade: The Dark Iron War is a quest to accept, not a line to tick off. Each boss says where in the prison it
+  is (from DungeonJournal's map), and the prisoners and bandanas get a step of their own after the last boss if they
+  aren't done. The step at Baros Alexston shows for everyone: without VanCleef's letter, Bazil Thredd is greyed out
+  with what it needs. Shorter notes.
 - Gnomeregan: the phials have a key for the troggs and slimes to use them on, the troggs and lepers that drop the
   White Punch Card have keys, and each Matrix Punchograph is a line with the interact key. The Grime-Encrusted Ring
   and The Sparklematic 5200! show only once you have the ring or the object, and the notes are shorter. Stratholme:
