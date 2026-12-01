@@ -7,7 +7,7 @@
 -- Attune (CixiDelmont); quests, their chains, NPC and object positions and item ids from Wowhead (WoW Forever); the
 -- way in and where each boss is inside from DungeonJournal (Exehn). See README.md.
 
-local RIVERGLADES = 2548
+local RIVERGLADES, ALTERAC = 2548, 1416
 
 ObviGuide.Guide(function(g)
 	g.title = "Krol'dok Stronghold: Quests"
@@ -25,6 +25,14 @@ ObviGuide.Guide(function(g)
 	local thrall   = g.Mob("Twilight Thrall", 258652)
 	local champion = g.Mob("Twilight Champion", 256799)
 	local moulding = g.Item("Krol'dok Moulding", 267138)
+
+	-- Dalaran first: the one dungeon quest given outside the Riverglades (Ranath's place from Attune and DungeonJournal)
+	g:Step(function(s)
+		s:Goto(ALTERAC, 17.8, 66.0)
+		s:Talk(ranath)
+		s:Accept(96771, "Vengeance of the Highborne")
+		s:Note("In the inn.")
+	end)
 
 	-- Farholde Keep
 	g:Step(function(s)
@@ -206,8 +214,9 @@ ObviGuide.Guide(function(g)
 
 	g:Step(function(s)
 		s.only = "onquest 96771"
+		s:Goto(ALTERAC, 17.8, 66.0)
 		s:Talk(ranath)
 		s:Turnin(96771, "Vengeance of the Highborne")
-		s:Note("In the inn in the City of Dalaran.")
+		s:Note("In the inn.")
 	end)
 end)
