@@ -1,5 +1,5 @@
 -- Krol'dok Stronghold (Alliance, 40-47): Farholde Keep's quests in the Riverglades that lead to the dungeon's. Ashe
--- Amberhall's Curious Trinkets and Scraps of Knowledge, A Small Favor (opening Tome of Twilight), then Demar Brant's
+-- Amberhall's Curious Trinkets and Scraps of Knowledge and Demar Brant's Saving Sunnyglade, A Small Favor (opening Tome of Twilight), then Demar Brant's
 -- The Western Front to Sergeant Riftan at the Twilight's Shroud: A Miner Problem, No Soldier Left Behind and Carving a
 -- Path, Bring Me His Head (Overlord Kilgar; Eye of Mugg is offered once he's dead), and Twilight Mementos. Inside: the
 -- bangles, Tunk's Krol'dok Moulding, Zalfan Moonshadow, Nar'gurk's tome and Mugg's eye; after it Lingering Essence and
@@ -32,12 +32,15 @@ ObviGuide.Guide(function(g)
 		s:Talk(ashe)
 		s:Accept(94881, "Curious Trinkets")
 		s:Accept(94879, "Scraps of Knowledge")
+		s:Talk(demar)
+		s:Accept(94877, "Saving Sunnyglade")
 	end)
 
 	g:Step(function(s)
 		s:Goto(RIVERGLADES, 46.0, 50.0)
-		s:Kill(g.Mob("Twilight Shadowmancer", 254560))
-		s:Kill(g.Mob("Twilight Neophyte", 256798))
+		s:Kill(g.Mob("Twilight Raider", 256952), { quest = 94877, objective = 1 })
+		s:Kill(g.Mob("Twilight Shadowmancer", 254560), { quest = 94877, objective = 2 })
+		s:Kill(g.Mob("Twilight Neophyte", 256798), { quest = 94877, objective = 3 })
 		s:Collect(g.Item("Twilight Charm", 266425), { count = 25, quest = 94881, objective = 1 })
 		s:Collect(g.Item("Twilight Page", 266424), { count = 5, quest = 94879, objective = 1 })
 		s:Note("The ", g.Object("Twilight Page"), "s are on crates in the ruined houses.")
@@ -50,6 +53,7 @@ ObviGuide.Guide(function(g)
 		s:Turnin(94879, "Scraps of Knowledge")
 		s:Accept(94907, "A Small Favor")
 		s:Talk(demar)
+		s:Turnin(94877, "Saving Sunnyglade")
 		s:Accept(94886, "The Western Front")
 	end)
 
