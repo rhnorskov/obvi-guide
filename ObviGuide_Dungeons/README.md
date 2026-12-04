@@ -26,7 +26,7 @@ show their part in the dungeon once you're on them.
 | 31-42 | Scarlet Monastery | A, H |
 | 35-41 | Razorfen Downs | A, H |
 | 35-42 | The Drowned City | A, H |
-| 40-47 | Krol'dok Stronghold | A |
+| 40-47 | Krol'dok Stronghold | A, H |
 | 44-47 | Uldaman | A, H |
 | 45-48 | Zul'Farrak | A, H |
 | 48-51 | Maraudon | A, H |

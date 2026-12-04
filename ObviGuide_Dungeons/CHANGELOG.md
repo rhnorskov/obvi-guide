@@ -5,7 +5,9 @@
 - New: Krol'dok Stronghold, Alliance: Farholde Keep's quests in the Riverglades that open the dungeon's (Ashe
   Amberhall's, and Sergeant Riftan's at the Twilight's Shroud up to Overlord Kilgar), then the run in boss order with
   the bangles, Tunk's Krol'dok Moulding, Nar'gurk's tome and Mugg's eye, and the turn-ins after, with Key Ingredients
-  for the key to the shortcut. The steps inside tick themselves, the bosses too.
+  for the key to the shortcut. The steps inside tick themselves, the bosses too. Horde: Rog'mar's chain, from
+  Krom'rosh's A Message in Blood through Clubtoe's caves under Sunnyglade, Clugfist in Bolder'ok and Da'grosh at the
+  Twilight's Shroud to It Is Time, Brother..., then the run with the Cultist Ears, and the turn-ins.
 - The Stockade: The Dark Iron War is a quest to accept, not a line to tick off. Each boss says where in the prison it
   is (from DungeonJournal's map), and the prisoners and bandanas get a step of their own after the last boss if they
   aren't done. The step at Baros Alexston shows for everyone: without VanCleef's letter, Bazil Thredd is greyed out
