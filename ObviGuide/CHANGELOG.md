@@ -22,6 +22,8 @@
 - A line can use an item on someone (`:UseOn`): an action key that targets each of them, in order, then one that
   uses the item. Pressed again, a target key goes on to the next one of that name, so it gets past one just dealt
   with who's still standing there.
+- A mob's action key no longer targets others whose name starts the same way: Gordunni Warlock's key skips the
+  Gordunni Warlords.
 - A key after a name in a line goes after that name on its own, not inside a longer one ("Injured Alliance Soldier"
   in "Badly Injured Alliance Soldier").
 - The text under the arrow follows the step as it changes: a line that's gone (Use Draught of Water Breathing once

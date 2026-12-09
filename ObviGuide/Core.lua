@@ -392,10 +392,15 @@ function ns.TargetMacro(name, enemy, keep, alive)
 		-- /targetexact takes the nearest match, dead or not; while the target is dead, targeting the same name again
 		-- cycles on to the next match. Guides often name mobs in the plural ("Bandit Highwaymen"), so when the exact
 		-- name finds nothing, a partial match on the name minus its last two letters tries again ("Bandit Highwaym").
-		-- A corpse still left at the end is let go.
-		local stem = #name > 6 and name:sub(1, -3) or name
-		target = target .. ("/targetexact [dead] %s\n/target [noexists] %s\n/target [dead] %s\n/cleartarget [dead]\n")
-			:format(name, stem, stem)
+		-- Only for a name that looks plural: a singular one would match longer names too ("Gordunni Warlo" is a
+		-- Gordunni Warlord). A corpse still left at the end is let go.
+		if #name > 6 and (name:find("s$") or name:find("men$")) then
+			local stem = name:sub(1, -3)
+			target = target .. ("/targetexact [dead] %s\n/target [noexists] %s\n/target [dead] %s\n/cleartarget [dead]\n")
+				:format(name, stem, stem)
+		else
+			target = target .. ("/targetexact [dead] %s\n/cleartarget [dead]\n"):format(name)
+		end
 	elseif alive then
 		target = target .. ("/targetexact [dead] %s\n/cleartarget [dead]\n"):format(name)
 	end
