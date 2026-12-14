@@ -1,7 +1,7 @@
 -- Zul'Farrak (40-48): the quests Attune and DungeonJournal (Exehn) list for each faction. Both: Divino-matic Rod,
 -- Gahz'rilla (with the Mallet of Zul'Farrak from the Hinterlands), Screecher Spirits and The Prophecy of Mosh'aru,
 -- Tiara of the Deep, Troll Temper, and Scarab Shells with Tran'rek from Booty Bay (pointed at). Alliance: Nekrum's
--- Medallion, The Brassbolts Brothers from Ironforge and The Witch Doctor's Head (Archmage Lan'dalock, Dalaran). Horde:
+-- Medallion (with Talonaxe's chain at Aerie Peak), The Brassbolts Brothers from Ironforge and The Witch Doctor's Head (Archmage Lan'dalock, Dalaran). Horde:
 -- Venom Bottles, Undamaged Venom Sac, Consult Master Gadrin, The Spider God and Zum'rah's Head (Mazu'kon, Mulgore).
 -- Class quests, the part done here: Tabetha's Task and A Lesson in Literacy (mages), The Talisman of Kazdor (rogues). Quest, NPC, item and object ids and positions from Attune
 -- (CixiDelmont) and QuestieDB's Forever data; the dungeon portal from QuestieDB, the bosses' places and the Forever
@@ -241,15 +241,50 @@ ObviGuide.Guide(function(g)
 		s:Note("At the Violet Hold entrance in Dalaran. Then fly from Southshore to Aerie Peak, in the Hinterlands.")
 	end)
 
-	-- Nekrum's Medallion needs a Hinterlands chain first; Attune doesn't count that chain, so it's only pointed at
+	-- Nekrum's Medallion needs Talonaxe's chain at Aerie Peak first: the cages, the altar (where the Sacred Mallet is
+	-- too), then Thadius Grimshade in the Blasted Lands (Wowhead)
+	local talonaxe = g.Npc("Gryphon Master Talonaxe", 5636)
+
 	g:Step(function(s)
-		s.skip = "onquest 2988 or onquest 2989 or onquest 2990 or done 2990"
-		s:Goto(HINTERLANDS, 9.8, 44.5)
-		s:Do("Optional: do Witherbark Cages, The Altar of Zul and Thadius Grimshade for ", g.Npc("Gryphon Master Talonaxe", 5636), " first.")
-		s:Note("At Aerie Peak. The chain ends in the Blasted Lands with Nekrum's Medallion, a Zul'Farrak quest; without it you just skip that one.")
+		s:Goto(HINTERLANDS, 9.8, 44.4)
+		s:Talk(talonaxe)
+		s:Accept(2988, "Witherbark Cages")
+	end)
+
+	g:Step(function(s)
+		s:Goto(HINTERLANDS, 23.1, 58.6)
+		s:Quest(2988, 1, "Check the ", g.Object("First Witherbark Cage"), ".")
+		s:Quest(2988, 2, "Check the ", g.Object("Second Witherbark Cage"), ".")
+	end)
+
+	g:Step(function(s)
+		s:Goto(HINTERLANDS, 32.2, 57.5)
+		s:Quest(2988, 3, "Check the ", g.Object("Third Witherbark Cage"), ".")
+		s:Note("On the village's west side.")
+	end)
+
+	g:Step(function(s)
+		s:Goto(HINTERLANDS, 9.8, 44.4)
+		s:Talk(talonaxe)
+		s:Turnin(2988, "Witherbark Cages")
+		s:Accept(2989, "The Altar of Zul")
+	end)
+
+	g:Step(function(s)
+		s.only = "onquest 2989"
+		s:Goto(HINTERLANDS, 48.6, 68.2)
+		s:Quest(2989, 1, "Reach the top of the Altar of Zul.")
+		s:Note("Its trolls are level 50 elites: run up and jump off the side.")
 	end)
 
 	mallet(g)
+
+	g:Step(function(s)
+		s:Goto(HINTERLANDS, 9.8, 44.4)
+		s:Talk(talonaxe)
+		s:Turnin(2989, "The Altar of Zul")
+		s:Accept(2990, "Thadius Grimshade")
+	end)
 
 	-- Ironforge, on the way south: The Brassbolts Brothers only sends you on to Gahz'rilla
 	g:Step(function(s)

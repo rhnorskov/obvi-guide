@@ -8,6 +8,8 @@
   for the key to the shortcut. The steps inside tick themselves, the bosses too. Horde: Rog'mar's chain, from
   Krom'rosh's A Message in Blood through Clubtoe's caves under Sunnyglade, Clugfist in Bolder'ok and Da'grosh at the
   Twilight's Shroud to It Is Time, Brother..., then the run with the Cultist Ears, and the turn-ins.
+- Zul'Farrak, Alliance: Gryphon Master Talonaxe's chain at Aerie Peak that leads to Nekrum's Medallion is steps of
+  its own (Witherbark Cages, The Altar of Zul, Thadius Grimshade), not just pointed at.
 - The Stockade: The Dark Iron War is a quest to accept, not a line to tick off. Each boss says where in the prison it
   is (from DungeonJournal's map), and the prisoners and bandanas get a step of their own after the last boss if they
   aren't done. The step at Baros Alexston shows for everyone: without VanCleef's letter, Bazil Thredd is greyed out
