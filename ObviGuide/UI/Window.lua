@@ -885,15 +885,18 @@ local function NewView(n)
 		if F and not First() then root:CreateButton("Close this window", function() if F then Engine.CloseWindow(F) end end) end
 	end
 
-	local function GuidesMenu(_, root)
+	---@param owner Frame
+	---@param root RootMenuDescriptionProxy
+	local function GuidesMenu(owner, root)
 		local f = F
 		if not f then return end
 		local tabs, shownTab = f:Tabs()
 		root:CreateTitle("Active guides")
 		for i, tab in ipairs(tabs) do
-			if tab.guide then
-				local g = ns.FindGuide(tab.guide)
-				local radio = root:CreateRadio(g and g.title or tab.guide, function() return i == shownTab end,
+			local id = tab.guide
+			if id then
+				local g = ns.FindGuide(id)
+				local radio = root:CreateRadio(g and g.title or id, function() return i == shownTab end,
 					function()
 						Engine.Focus(f)
 						f:SwitchTab(i)
@@ -904,8 +907,13 @@ local function NewView(n)
 						MenuTemplates.SetUtilityButtonTooltipText(close, "Close this guide")
 						MenuTemplates.SetUtilityButtonAnchor(close, MenuVariants.GearButtonAnchor, button)
 						MenuTemplates.SetUtilityButtonClickHandler(close, function()
+							GameTooltip:Hide()   -- (the button's, which goes with its line)
 							f:CloseTab(i)
-							menu:Close()
+							-- the menu stays open with the guides left; without any there's nothing more to pick here
+							if f.closed or not f:Current() then menu:Close() return end
+							local left = MenuUtil.CreateRootMenuDescription(MenuVariants.GetDefaultContextMenuMixin())
+							GuidesMenu(owner, left)
+							menu:SetMenuDescription(left)
 						end)
 					end)
 				end

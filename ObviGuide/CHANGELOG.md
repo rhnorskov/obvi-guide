@@ -8,6 +8,7 @@
   window. The waypoint, the action keys and the map pins follow the window you last used (clicked a line or a step
   arrow in, or opened a guide in); the others' titles are greyed. Auto accept and turn in, Quest Cleanup and Destroy
   cheapest item go by every window's guide. `/og` shows and hides them all.
+- Closing a guide from the title's menu keeps the menu open, so several can be closed in a row.
 - Targeting a mob or NPC from a step also pings it, where the game has pings. **Raid marker on targets** and
   **Ping targets** (in the settings, under Targeting) turn each off.
 - Slash commands: `/og help` lists every command, and `/og options` opens the options. `/obvi` now lists your Obvi
